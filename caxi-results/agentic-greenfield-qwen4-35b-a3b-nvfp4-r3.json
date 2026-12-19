@@ -1,0 +1,59 @@
+{
+  "model": "qwen4:35b-a3b-nvfp4",
+  "benchmark": "agentic-greenfield",
+  "pass": true,
+  "score": 7,
+  "tiers": {
+    "loads_clean": true,
+    "has_canvas": true,
+    "game_starts": false,
+    "gravity_alive": true,
+    "left_moves": true,
+    "right_moves": true,
+    "rotate_works": true,
+    "has_score": true
+  },
+  "vision_mode": "native",
+  "loop": {
+    "benchmark": "agentic",
+    "model": "qwen4:35b-a3b-nvfp4",
+    "remote": false,
+    "turns": 21,
+    "tool_calls": 22,
+    "malformed_calls": 0,
+    "wasted_calls": 0,
+    "failed_commands": 1,
+    "repeated_failures": 0,
+    "recovered": true,
+    "declared_done": true,
+    "hit_guard": false,
+    "tokens": {
+      "prompt": 237764,
+      "completion": 12125
+    },
+    "durations_ns": {
+      "load": 353207752,
+      "prompt_eval": 21799689586,
+      "eval": 136536430583,
+      "total": 160163959168
+    },
+    "vision": {
+      "mode": "native",
+      "screenshots": 5,
+      "sidecar_tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "wall_ms": 166418,
+    "history_trimmed": true,
+    "errors": [],
+    "trim_advances": 1,
+    "rates": {
+      "prefill_tok_s": 10906.8,
+      "generate_tok_s": 88.8,
+      "prefill_share": 0.136
+    },
+    "novel_failures": 1
+  }
+}

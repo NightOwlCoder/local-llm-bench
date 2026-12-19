@@ -1,0 +1,49 @@
+{
+  "model": "qwen4:35b-a3b-nvfp4",
+  "benchmark": "agentic-exercism",
+  "pass": true,
+  "solved": 31,
+  "of": 31,
+  "loop": {
+    "benchmark": "agentic",
+    "model": "qwen4:35b-a3b-nvfp4",
+    "remote": false,
+    "turns": 20,
+    "tool_calls": 22,
+    "malformed_calls": 0,
+    "wasted_calls": 0,
+    "failed_commands": 1,
+    "repeated_failures": 0,
+    "recovered": true,
+    "declared_done": true,
+    "hit_guard": false,
+    "tokens": {
+      "prompt": 172038,
+      "completion": 5855
+    },
+    "durations_ns": {
+      "load": 33663041,
+      "prompt_eval": 17123406503,
+      "eval": 65959053496,
+      "total": 83220668459
+    },
+    "vision": {
+      "mode": null,
+      "screenshots": 0,
+      "sidecar_tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "wall_ms": 88722,
+    "history_trimmed": true,
+    "errors": [],
+    "trim_advances": 1,
+    "rates": {
+      "prefill_tok_s": 10046.9,
+      "generate_tok_s": 88.8,
+      "prefill_share": 0.206
+    },
+    "novel_failures": 1
+  }
+}

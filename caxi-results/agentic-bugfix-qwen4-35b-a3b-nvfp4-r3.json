@@ -1,0 +1,48 @@
+{
+  "model": "qwen4:35b-a3b-nvfp4",
+  "benchmark": "agentic-bugfix",
+  "pass": true,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "tests_added": 0,
+  "loop": {
+    "benchmark": "agentic",
+    "model": "qwen4:35b-a3b-nvfp4",
+    "remote": false,
+    "turns": 11,
+    "tool_calls": 13,
+    "malformed_calls": 0,
+    "wasted_calls": 0,
+    "failed_commands": 0,
+    "repeated_failures": 0,
+    "recovered": null,
+    "declared_done": true,
+    "hit_guard": false,
+    "tokens": {
+      "prompt": 52827,
+      "completion": 2173
+    },
+    "durations_ns": {
+      "load": 17650583,
+      "prompt_eval": 5632949710,
+      "eval": 28049732710,
+      "total": 33737074832
+    },
+    "vision": {
+      "mode": null,
+      "screenshots": 0,
+      "sidecar_tokens": {
+        "prompt": 0,
+        "completion": 0
+      }
+    },
+    "wall_ms": 34448,
+    "history_trimmed": false,
+    "errors": [],
+    "rates": {
+      "prefill_tok_s": 9378.2,
+      "generate_tok_s": 77.5,
+      "prefill_share": 0.167
+    }
+  }
+}

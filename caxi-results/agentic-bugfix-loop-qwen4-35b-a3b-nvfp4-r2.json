@@ -1,0 +1,167 @@
+{
+  "benchmark": "agentic",
+  "model": "qwen4:35b-a3b-nvfp4",
+  "remote": false,
+  "turns": 14,
+  "tool_calls": 16,
+  "malformed_calls": 0,
+  "wasted_calls": 1,
+  "failed_commands": 0,
+  "repeated_failures": 0,
+  "recovered": null,
+  "declared_done": true,
+  "hit_guard": false,
+  "tokens": {
+    "prompt": 90372,
+    "completion": 1650
+  },
+  "durations_ns": {
+    "load": 33668997,
+    "prompt_eval": 8277351790,
+    "eval": 22628570625,
+    "total": 31004588416
+  },
+  "vision": {
+    "mode": null,
+    "screenshots": 0,
+    "sidecar_tokens": {
+      "prompt": 0,
+      "completion": 0
+    }
+  },
+  "wall_ms": 31845,
+  "history_trimmed": false,
+  "errors": [],
+  "rates": {
+    "prefill_tok_s": 10918,
+    "generate_tok_s": 72.9,
+    "prefill_share": 0.267
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "tool": "list_dir",
+      "args": {
+        "path": "."
+      },
+      "result": "LICENSE.txt\nREADME.md\npackage.json\nsrc/\ntest/"
+    },
+    {
+      "turn": 1,
+      "tool": "run_command",
+      "args": {
+        "command": "npm test 2>&1 | head -60"
+      },
+      "result": "exit 0\n\n> test\n> node --test 'test/*.test.mjs'\n\n✖ multiplication binds tighter than addition (1.288375ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  20 !== 14\n  \n      at TestContext.<anonymous> (file:///Users/sibagy/fileZ/projZ/local-llm-bench/output/agentic/bugfix-qwen4-35b-a3b-nvfp4-r2/test/precedence.test.mjs:9:10)\n      at Test.runInAsyncScope (node:async_hooks:211:14)\n      at Test.run (node:internal/test_runner/test:931:25)\n      at Test.start (node:internal/test_runner/test:829:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:297:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 20,\n    expected: 14,\n    operator: 'strictEqual'\n  }\n\n✖ division binds tighter than subtraction (0.243125ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  2 !== 7\n  \n      at TestContext.<anonymous> (file:///Users/sibagy/fileZ/projZ/local-llm-bench/output/agentic/bugfix-qwen4-35b-a3b-nvfp4-r2/test/precedence.test.mjs:14:10)\n      at Test.runInAsyncScope (node:async_hooks:211:14)\n      at Test.run (node:internal/test_runner/test:931:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)\n      at Test.postRun (node:internal/test_runner/test:1042:19)\n      at Test.run (node:internal/test_runner/test:970:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:297:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 7,\n    operator: 'strictEqual'\n  }\n\n✔ parentheses override precedence (0.169292ms)\n✔ exponentiation binds tighter than multiplication (0.124167ms)\n✖ modulo binds tighter than addition (0.082ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 4\n  \n      at TestContext.<anonymous> (file:///Users/sibagy/fileZ/projZ/local-llm-bench/output/agentic/bugfix-qwen4-35b-a3b-nvfp4-r2/test/precedence.test.mjs:26:10)\n      at Test.runInAsyncScope (node:async_hooks:211:14)\n      at Test.run (node:internal/test_runner/test:931:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:629:18)\n      at Test.postRun (node:internal/test_runner/test:1042:19)\n      at Test.run (node:internal/test_runner/test:970:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:629:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 4,\n    operator: 'strictEqual'\n  }\n\n"
+    },
+    {
+      "turn": 2,
+      "tool": "list_dir",
+      "args": {
+        "path": "src"
+      },
+      "result": "parser.mjs"
+    },
+    {
+      "turn": 2,
+      "tool": "read_file",
+      "args": {
+        "path": "test/precedence.test.mjs"
+      },
+      "result": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { Parser } from '../src/parser.mjs';\n\nconst parser = new Parser();\nconst evaluate = (expr) => parser.parse(expr).evaluate();\n\ntest('multiplication binds tighter than addition', () => {\n  assert.equal(evaluate('2 + 3 * 4'), 14);\n  assert.equal(evaluate('3 * 4 + 2'), 14);\n});\n\ntest('division binds tighter than subtraction', () => {\n  assert.equal(evaluate('10 - 6 / 2'), 7);\n});\n\ntest('parentheses override precedence', () => {\n  assert.equal(evaluate('(2 + 3) * 4'), 20);\n});\n\ntest('exponentiation binds tighter than multiplication', () => {\n  assert.equal(evaluate('2 * 3 ^ 2'), 18);\n});\n\ntest('modulo binds tighter than addition', () => {\n  assert.equal(evaluate('1 + 7 % 4'), 4);\n});\n\ntest('left-associative same-precedence chains', () => {\n  assert.equal(evaluate('100 / 5 / 2'), 10);\n  assert.equal(evaluate('10 - 4 - 3'), 3);\n});\n"
+    },
+    {
+      "turn": 3,
+      "tool": "read_file",
+      "args": {
+        "path": "src/parser.mjs"
+      },
+      "result": "var INUMBER = 'INUMBER';\nvar IOP1 = 'IOP1';\nvar IOP2 = 'IOP2';\nvar IOP3 = 'IOP3';\nvar IVAR = 'IVAR';\nvar IVARNAME = 'IVARNAME';\nvar IFUNCALL = 'IFUNCALL';\nvar IFUNDEF = 'IFUNDEF';\nvar IEXPR = 'IEXPR';\nvar IEXPREVAL = 'IEXPREVAL';\nvar IMEMBER = 'IMEMBER';\nvar IENDSTATEMENT = 'IENDSTATEMENT';\nvar IARRAY = 'IARRAY';\n\nfunction Instruction(type, value) {\n  this.type = type;\n  this.value = (value !== undefined && value !== null) ? value : 0;\n}\n\nInstruction.prototype.toString = function () {\n  switch (this.type) {\n    case INUMBER:\n    case IOP1:\n    case IOP2:\n    case IOP3:\n    case IVAR:\n    case IVARNAME:\n    case IENDSTATEMENT:\n      return this.value;\n    case IFUNCALL:\n      return 'CALL ' + this.value;\n    case IFUNDEF:\n      return 'DEF ' + this.value;\n    case IARRAY:\n      return 'ARRAY ' + this.value;\n    case IMEMBER:\n      return '.' + this.value;\n    default:\n      return 'Invalid Instruction';\n  }\n};\n\nfunction unaryInstruction(value) {\n  return new Instruction(IOP1, value);\n}\n\nfunction binaryInstruction(value) {\n  return new Instruction(IOP2, value);\n}\n\nfunction ternaryInstruction(value) {\n  return new Instruction(IOP3, value);\n}\n\nfunction simplify(tokens, unaryOps, binaryOps, ternaryOps, values) {\n  var nstack = [];\n  var newexpression = [];\n  var n1, n2, n3;\n  var f;\n  for (var i = 0; i < tokens.length; i++) {\n    var item = tokens[i];\n    var type = item.type;\n    if (type === INUMBER || type === IVARNAME) {\n      if (Array.isArray(item.value)) {\n        nstack.push.apply(nstack, simplify(item.value.map(function (x) {\n          return new Instruction(INUMBER, x);\n        }).concat(new Instruction(IARRAY, item.value.length)), unaryOps, binaryOps, ternaryOps, values));\n      } else {\n        nstack.push(item);\n      }\n    } else if (type === IVAR && values.hasOwnProperty(item.value)) {\n      item = new Instruction(INUMBER, values[item.value]);\n      nstack.push(item);\n    } else if (type === IOP2 && nstack.length > 1) {\n      n2 = nstack.pop();\n      n1 = nstack.pop();\n      f = binaryOps[item.value];\n      item = new Instruction(INUMBER, f(n1.value, n2.value));\n      nstack.push(item);\n    } else if (type === IOP3 && nstack.length > 2) {\n      n3 = nstack.pop();\n      n2 = nstack.pop();\n      n1 = nstack.pop();\n      if (item.value === '?') {\n        nstack.push(n1.value ? n2.value : n3.value);\n      } else {\n        f = ternaryOps[item.value];\n        item = new Instruction(INUMBER, f(n1.value, n2.value, n3.value));\n        nstack.push(item);\n      }\n    } else if (type === IOP1 && nstack.length > 0) {\n      n1 = nstack.pop();\n      f = unaryOps[item.value];\n      item = new Instruction(INUMBER, f(n1.value));\n      nstack.push(item);\n    } else if (type === IEXPR) {\n      while (nstack.length > 0) {\n        newexpression.push(nstack.shift());\n      }\n      newexpression.push(new Instruction(IEXPR, simplify(item.value, unaryOps, binaryOps, ternaryOps, values)));\n    } else if (type === IMEMBER && nstack.length > 0) {\n      n1 = nstack.pop();\n      nstack.push(new Instruction(INUMBER, n1.value[item.value]));\n    } /* else if (type === IARRAY && nstack.length >= item.value) {\n      var length = item.value;\n      while (length-- > 0) {\n        newexpression.push(nstack.pop());\n      }\n      newexpression.push(new Instruction(IARRAY, item.value));\n    } */ else {\n      while (nstack.length > 0) {\n        newexpression.push(nstack.shift());\n      }\n      newexpression.push(item);\n    }\n  }\n  while (nstack.length > 0) {\n    newexpression.push(nstack.shift());\n  }\n  return newexpression;\n}\n\nfunction substitute(tokens, variable, expr) {\n  var newexpression = [];\n  for (var i = 0; i < tokens.length; i++) {\n    var item = tokens[i];\n    var type = item.type;\n    if (type === IVAR && item.value === variable) {\n      for (var j = 0; j < expr.tokens.length; j++) {\n        var expritem = expr.tokens[j];\n        var replitem;\n        if (expritem.type === IOP1) {\n          replitem = unaryInstruction(expritem.value);\n        } els"
+    },
+    {
+      "turn": 4,
+      "tool": "run_command",
+      "args": {
+        "command": "grep -n \"precedence\\|ops\\|binaryOps\\|level\" src/parser.mjs | head -40"
+      },
+      "result": "exit 0\n55:function simplify(tokens, unaryOps, binaryOps, ternaryOps, values) {\n67:        }).concat(new Instruction(IARRAY, item.value.length)), unaryOps, binaryOps, ternaryOps, values));\n77:      f = binaryOps[item.value];\n100:      newexpression.push(new Instruction(IEXPR, simplify(item.value, unaryOps, binaryOps, ternaryOps, values)));\n176:        f = expr.binaryOps[item.value];\n179:        f = expr.binaryOps[item.value];\n467:  this.binaryOps = parser.binaryOps;\n474:  return new Expression(simplify(this.tokens, this.unaryOps, this.binaryOps, this.ternaryOps, values), this.parser);\n513:  var f = new Function(param, 'with(this.functions) with (this.ternaryOps) with (this.binaryOps) with (this.unaryOps) { return ' + expressionToString(this.simplify(variables).tokens, true) + '; }'); // eslint-disable-line no-new-func\n543:  this.binaryOps = parser.binaryOps;\n687:    if (this.isOperatorEnabled(str) && (str in this.binaryOps || str in this.unaryOps || str in this.ternaryOps)) {\n1705:  this.binaryOps = {\n\n"
+    },
+    {
+      "turn": 5,
+      "tool": "run_command",
+      "args": {
+        "command": "grep -n \"OPS\\|precedence\\|levels\\|level\" src/parser.mjs | head -40; wc -l src/parser.mjs"
+      },
+      "result": "exit 0\n    1839 src/parser.mjs\n\n"
+    },
+    {
+      "turn": 6,
+      "tool": "read_file",
+      "args": {
+        "path": "src/parser.mjs"
+      },
+      "result": "var INUMBER = 'INUMBER';\nvar IOP1 = 'IOP1';\nvar IOP2 = 'IOP2';\nvar IOP3 = 'IOP3';\nvar IVAR = 'IVAR';\nvar IVARNAME = 'IVARNAME';\nvar IFUNCALL = 'IFUNCALL';\nvar IFUNDEF = 'IFUNDEF';\nvar IEXPR = 'IEXPR';\nvar IEXPREVAL = 'IEXPREVAL';\nvar IMEMBER = 'IMEMBER';\nvar IENDSTATEMENT = 'IENDSTATEMENT';\nvar IARRAY = 'IARRAY';\n\nfunction Instruction(type, value) {\n  this.type = type;\n  this.value = (value !== undefined && value !== null) ? value : 0;\n}\n\nInstruction.prototype.toString = function () {\n  switch (this.type) {\n    case INUMBER:\n    case IOP1:\n    case IOP2:\n    case IOP3:\n    case IVAR:\n    case IVARNAME:\n    case IENDSTATEMENT:\n      return this.value;\n    case IFUNCALL:\n      return 'CALL ' + this.value;\n    case IFUNDEF:\n      return 'DEF ' + this.value;\n    case IARRAY:\n      return 'ARRAY ' + this.value;\n    case IMEMBER:\n      return '.' + this.value;\n    default:\n      return 'Invalid Instruction';\n  }\n};\n\nfunction unaryInstruction(value) {\n  return new Instruction(IOP1, value);\n}\n\nfunction binaryInstruction(value) {\n  return new Instruction(IOP2, value);\n}\n\nfunction ternaryInstruction(value) {\n  return new Instruction(IOP3, value);\n}\n\nfunction simplify(tokens, unaryOps, binaryOps, ternaryOps, values) {\n  var nstack = [];\n  var newexpression = [];\n  var n1, n2, n3;\n  var f;\n  for (var i = 0; i < tokens.length; i++) {\n    var item = tokens[i];\n    var type = item.type;\n    if (type === INUMBER || type === IVARNAME) {\n      if (Array.isArray(item.value)) {\n        nstack.push.apply(nstack, simplify(item.value.map(function (x) {\n          return new Instruction(INUMBER, x);\n        }).concat(new Instruction(IARRAY, item.value.length)), unaryOps, binaryOps, ternaryOps, values));\n      } else {\n        nstack.push(item);\n      }\n    } else if (type === IVAR && values.hasOwnProperty(item.value)) {\n      item = new Instruction(INUMBER, values[item.value]);\n      nstack.push(item);\n    } else if (type === IOP2 && nstack.length > 1) {\n      n2 = nstack.pop();\n      n1 = nstack.pop();\n      f = binaryOps[item.value];\n      item = new Instruction(INUMBER, f(n1.value, n2.value));\n      nstack.push(item);\n    } else if (type === IOP3 && nstack.length > 2) {\n      n3 = nstack.pop();\n      n2 = nstack.pop();\n      n1 = nstack.pop();\n      if (item.value === '?') {\n        nstack.push(n1.value ? n2.value : n3.value);\n      } else {\n        f = ternaryOps[item.value];\n        item = new Instruction(INUMBER, f(n1.value, n2.value, n3.value));\n        nstack.push(item);\n      }\n    } else if (type === IOP1 && nstack.length > 0) {\n      n1 = nstack.pop();\n      f = unaryOps[item.value];\n      item = new Instruction(INUMBER, f(n1.value));\n      nstack.push(item);\n    } else if (type === IEXPR) {\n      while (nstack.length > 0) {\n        newexpression.push(nstack.shift());\n      }\n      newexpression.push(new Instruction(IEXPR, simplify(item.value, unaryOps, binaryOps, ternaryOps, values)));\n    } else if (type === IMEMBER && nstack.length > 0) {\n      n1 = nstack.pop();\n      nstack.push(new Instruction(INUMBER, n1.value[item.value]));\n    } /* else if (type === IARRAY && nstack.length >= item.value) {\n      var length = item.value;\n      while (length-- > 0) {\n        newexpression.push(nstack.pop());\n      }\n      newexpression.push(new Instruction(IARRAY, item.value));\n    } */ else {\n      while (nstack.length > 0) {\n        newexpression.push(nstack.shift());\n      }\n      newexpression.push(item);\n    }\n  }\n  while (nstack.length > 0) {\n    newexpression.push(nstack.shift());\n  }\n  return newexpression;\n}\n\nfunction substitute(tokens, variable, expr) {\n  var newexpression = [];\n  for (var i = 0; i < tokens.length; i++) {\n    var item = tokens[i];\n    var type = item.type;\n    if (type === IVAR && item.value === variable) {\n      for (var j = 0; j < expr.tokens.length; j++) {\n        var expritem = expr.tokens[j];\n        var replitem;\n        if (expritem.type === IOP1) {\n          replitem = unaryInstruction(expritem.value);\n        } els"
+    },
+    {
+      "turn": 7,
+      "tool": "run_command",
+      "args": {
+        "command": "grep -n \"IOP2\\|IOP1\\|IOP3\" src/parser.mjs | sed -n '1,120p'"
+      },
+      "result": "exit 0\n2:var IOP1 = 'IOP1';\n3:var IOP2 = 'IOP2';\n4:var IOP3 = 'IOP3';\n23:    case IOP1:\n24:    case IOP2:\n25:    case IOP3:\n44:  return new Instruction(IOP1, value);\n48:  return new Instruction(IOP2, value);\n52:  return new Instruction(IOP3, value);\n74:    } else if (type === IOP2 && nstack.length > 1) {\n80:    } else if (type === IOP3 && nstack.length > 2) {\n91:    } else if (type === IOP1 && nstack.length > 0) {\n132:        if (expritem.type === IOP1) {\n134:        } else if (expritem.type === IOP2) {\n136:        } else if (expritem.type === IOP3) {\n168:    } else if (type === IOP2) {\n182:    } else if (type === IOP3) {\n205:    } else if (type === IOP1) {\n306:    } else if (type === IOP2) {\n335:    } else if (type === IOP3) {\n347:    } else if (type === IOP1) {\n\n"
+    },
+    {
+      "turn": 8,
+      "tool": "run_command",
+      "args": {
+        "command": "grep -n \"level\\|_ops\\|ops\\s*=\\|precedence\\|opsArray\\|binaryOps\\s*=\\|unaryOps\\s*=\\|ternaryOps\\s*=\" src/parser.mjs | head; grep -n \"function Parser\\|Parser\\.\" src/parser.mjs | head"
+      },
+      "result": "exit 0\n466:  this.unaryOps = parser.unaryOps;\n467:  this.binaryOps = parser.binaryOps;\n468:  this.ternaryOps = parser.ternaryOps;\n542:  this.unaryOps = parser.unaryOps;\n543:  this.binaryOps = parser.binaryOps;\n544:  this.ternaryOps = parser.ternaryOps;\n1048:  var unaryOps = this.tokens.unaryOps;\n1218:  var unaryOps = this.tokens.unaryOps;\n1261:  var unaryOps = this.tokens.unaryOps;\n1669:  this.unaryOps = {\n992:function ParserState(parser, tokenStream, options) {\n1667:function Parser(options) {\n1757:Parser.prototype.parse = function (expr) {\n1771:Parser.prototype.evaluate = function (expr, variables) {\n1777:Parser.parse = function (expr) {\n1778:  return sharedParser.parse(expr);\n1781:Parser.evaluate = function (expr, variables) {\n1782:  return sharedParser.parse(expr).evaluate(variables);\n1814:Parser.prototype.isOperatorEnabled = function (op) {\n\n"
+    },
+    {
+      "turn": 9,
+      "tool": "run_command",
+      "args": {
+        "command": "sed -n 990,1300p src/parser.mjs"
+      },
+      "result": "exit 0\n};\n\nfunction ParserState(parser, tokenStream, options) {\n  this.parser = parser;\n  this.tokens = tokenStream;\n  this.current = null;\n  this.nextToken = null;\n  this.next();\n  this.savedCurrent = null;\n  this.savedNextToken = null;\n  this.allowMemberAccess = options.allowMemberAccess !== false;\n}\n\nParserState.prototype.next = function () {\n  this.current = this.nextToken;\n  return (this.nextToken = this.tokens.next());\n};\n\nParserState.prototype.tokenMatches = function (token, value) {\n  if (typeof value === 'undefined') {\n    return true;\n  } else if (Array.isArray(value)) {\n    return contains(value, token.value);\n  } else if (typeof value === 'function') {\n    return value(token);\n  } else {\n    return token.value === value;\n  }\n};\n\nParserState.prototype.save = function () {\n  this.savedCurrent = this.current;\n  this.savedNextToken = this.nextToken;\n  this.tokens.save();\n};\n\nParserState.prototype.restore = function () {\n  this.tokens.restore();\n  this.current = this.savedCurrent;\n  this.nextToken = this.savedNextToken;\n};\n\nParserState.prototype.accept = function (type, value) {\n  if (this.nextToken.type === type && this.tokenMatches(this.nextToken, value)) {\n    this.next();\n    return true;\n  }\n  return false;\n};\n\nParserState.prototype.expect = function (type, value) {\n  if (!this.accept(type, value)) {\n    var coords = this.tokens.getCoordinates();\n    throw new Error('parse error [' + coords.line + ':' + coords.column + ']: Expected ' + (value || type));\n  }\n};\n\nParserState.prototype.parseAtom = function (instr) {\n  var unaryOps = this.tokens.unaryOps;\n  function isPrefixOperator(token) {\n    return token.value in unaryOps;\n  }\n\n  if (this.accept(TNAME) || this.accept(TOP, isPrefixOperator)) {\n    instr.push(new Instruction(IVAR, this.current.value));\n  } else if (this.accept(TNUMBER)) {\n    instr.push(new Instruction(INUMBER, this.current.value));\n  } else if (this.accept(TSTRING)) {\n    instr.push(new Instruction(INUMBER, this.current.value));\n  } else if (this.accept(TPAREN, '(')) {\n    this.parseExpression(instr);\n    this.expect(TPAREN, ')');\n  } else if (this.accept(TBRACKET, '[')) {\n    if (this.accept(TBRACKET, ']')) {\n      instr.push(new Instruction(IARRAY, 0));\n    } else {\n      var argCount = this.parseArrayList(instr);\n      instr.push(new Instruction(IARRAY, argCount));\n    }\n  } else {\n    throw new Error('unexpected ' + this.nextToken);\n  }\n};\n\nParserState.prototype.parseExpression = function (instr) {\n  var exprInstr = [];\n  if (this.parseUntilEndStatement(instr, exprInstr)) {\n    return;\n  }\n  this.parseVariableAssignmentExpression(exprInstr);\n  if (this.parseUntilEndStatement(instr, exprInstr)) {\n    return;\n  }\n  this.pushExpression(instr, exprInstr);\n};\n\nParserState.prototype.pushExpression = function (instr, exprInstr) {\n  for (var i = 0, len = exprInstr.length; i < len; i++) {\n    instr.push(exprInstr[i]);\n  }\n};\n\nParserState.prototype.parseUntilEndStatement = function (instr, exprInstr) {\n  if (!this.accept(TSEMICOLON)) return false;\n  if (this.nextToken && this.nextToken.type !== TEOF && !(this.nextToken.type === TPAREN && this.nextToken.value === ')')) {\n    exprInstr.push(new Instruction(IENDSTATEMENT));\n  }\n  if (this.nextToken.type !== TEOF) {\n    this.parseExpression(exprInstr);\n  }\n  instr.push(new Instruction(IEXPR, exprInstr));\n  return true;\n};\n\nParserState.prototype.parseArrayList = function (instr) {\n  var argCount = 0;\n\n  while (!this.accept(TBRACKET, ']')) {\n    this.parseExpression(instr);\n    ++argCount;\n    while (this.accept(TCOMMA)) {\n      this.parseExpression(instr);\n      ++argCount;\n    }\n  }\n\n  return argCount;\n};\n\nParserState.prototype.parseVariableAssignmentExpression = function (instr) {\n  this.parseConditionalExpression(instr);\n  while (this.accept(TOP, '=')) {\n    var varName = instr.pop();\n    var varValue = [];\n    var lastInstrIndex = instr.length - 1;\n    if (varName.type === IFUNCALL) {\n      if (!this.tokens.isOperatorEnabled('()=')) {\n        throw new Err"
+    },
+    {
+      "turn": 10,
+      "tool": "run_command",
+      "args": {
+        "command": "sed -n 1300,1500p src/parser.mjs"
+      },
+      "result": "exit 0\n  while (this.accept(TOP, '.') || this.accept(TBRACKET, '[')) {\n    var op = this.current;\n\n    if (op.value === '.') {\n      if (!this.allowMemberAccess) {\n        throw new Error('unexpected \".\", member access is not permitted');\n      }\n\n      this.expect(TNAME);\n      instr.push(new Instruction(IMEMBER, this.current.value));\n    } else if (op.value === '[') {\n      if (!this.tokens.isOperatorEnabled('[')) {\n        throw new Error('unexpected \"[]\", arrays are disabled');\n      }\n\n      this.parseExpression(instr);\n      this.expect(TBRACKET, ']');\n      instr.push(binaryInstruction('['));\n    } else {\n      throw new Error('unexpected symbol: ' + op.value);\n    }\n  }\n};\n\nfunction add(a, b) {\n  return Number(a) + Number(b);\n}\n\nfunction sub(a, b) {\n  return a - b;\n}\n\nfunction mul(a, b) {\n  return a * b;\n}\n\nfunction div(a, b) {\n  return a / b;\n}\n\nfunction mod(a, b) {\n  return a % b;\n}\n\nfunction concat(a, b) {\n  if (Array.isArray(a) && Array.isArray(b)) {\n    return a.concat(b);\n  }\n  return '' + a + b;\n}\n\nfunction equal(a, b) {\n  return a === b;\n}\n\nfunction notEqual(a, b) {\n  return a !== b;\n}\n\nfunction greaterThan(a, b) {\n  return a > b;\n}\n\nfunction lessThan(a, b) {\n  return a < b;\n}\n\nfunction greaterThanEqual(a, b) {\n  return a >= b;\n}\n\nfunction lessThanEqual(a, b) {\n  return a <= b;\n}\n\nfunction andOperator(a, b) {\n  return Boolean(a && b);\n}\n\nfunction orOperator(a, b) {\n  return Boolean(a || b);\n}\n\nfunction inOperator(a, b) {\n  return contains(b, a);\n}\n\nfunction sinh(a) {\n  return ((Math.exp(a) - Math.exp(-a)) / 2);\n}\n\nfunction cosh(a) {\n  return ((Math.exp(a) + Math.exp(-a)) / 2);\n}\n\nfunction tanh(a) {\n  if (a === Infinity) return 1;\n  if (a === -Infinity) return -1;\n  return (Math.exp(a) - Math.exp(-a)) / (Math.exp(a) + Math.exp(-a));\n}\n\nfunction asinh(a) {\n  if (a === -Infinity) return a;\n  return Math.log(a + Math.sqrt((a * a) + 1));\n}\n\nfunction acosh(a) {\n  return Math.log(a + Math.sqrt((a * a) - 1));\n}\n\nfunction atanh(a) {\n  return (Math.log((1 + a) / (1 - a)) / 2);\n}\n\nfunction log10(a) {\n  return Math.log(a) * Math.LOG10E;\n}\n\nfunction neg(a) {\n  return -a;\n}\n\nfunction not(a) {\n  return !a;\n}\n\nfunction trunc(a) {\n  return a < 0 ? Math.ceil(a) : Math.floor(a);\n}\n\nfunction random(a) {\n  return Math.random() * (a || 1);\n}\n\nfunction factorial(a) { // a!\n  return gamma(a + 1);\n}\n\nfunction isInteger(value) {\n  return isFinite(value) && (value === Math.round(value));\n}\n\nvar GAMMA_G = 4.7421875;\nvar GAMMA_P = [\n  0.99999999999999709182,\n  57.156235665862923517, -59.597960355475491248,\n  14.136097974741747174, -0.49191381609762019978,\n  0.33994649984811888699e-4,\n  0.46523628927048575665e-4, -0.98374475304879564677e-4,\n  0.15808870322491248884e-3, -0.21026444172410488319e-3,\n  0.21743961811521264320e-3, -0.16431810653676389022e-3,\n  0.84418223983852743293e-4, -0.26190838401581408670e-4,\n  0.36899182659531622704e-5\n];\n\n// Gamma function from math.js\nfunction gamma(n) {\n  var t, x;\n\n  if (isInteger(n)) {\n    if (n <= 0) {\n      return isFinite(n) ? Infinity : NaN;\n    }\n\n    if (n > 171) {\n      return Infinity; // Will overflow\n    }\n\n    var value = n - 2;\n    var res = n - 1;\n    while (value > 1) {\n      res *= value;\n      value--;\n    }\n\n    if (res === 0) {\n      res = 1; // 0! is per definition 1\n    }\n\n    return res;\n  }\n\n  if (n < 0.5) {\n    return Math.PI / (Math.sin(Math.PI * n) * gamma(1 - n));\n  }\n\n  if (n >= 171.35) {\n    return Infinity; // will overflow\n  }\n\n  if (n > 85.0) { // Extended Stirling Approx\n    var twoN = n * n;\n    var threeN = twoN * n;\n    var fourN = threeN * n;\n    var fiveN = fourN * n;\n    return Math.sqrt(2 * Math.PI / n) * Math.pow((n / Math.E), n) *\n      (1 + (1 / (12 * n)) + (1 / (288 * twoN)) - (139 / (51840 * threeN)) -\n      (571 / (2488320 * fourN)) + (163879 / (209018880 * fiveN)) +\n      (5246819 / (75246796800 * fiveN * n)));\n  }\n\n\n"
+    },
+    {
+      "turn": 11,
+      "tool": "run_command",
+      "args": {
+        "command": "grep -n \"parse.*Expression = function\\|parse.*Expression\\b\" src/parser.mjs | head -30"
+      },
+      "result": "exit 0\n1060:    this.parseExpression(instr);\n1074:ParserState.prototype.parseExpression = function (instr) {\n1079:  this.parseVariableAssignmentExpression(exprInstr);\n1098:    this.parseExpression(exprInstr);\n1108:    this.parseExpression(instr);\n1111:      this.parseExpression(instr);\n1119:ParserState.prototype.parseVariableAssignmentExpression = function (instr) {\n1120:  this.parseConditionalExpression(instr);\n1135:      this.parseVariableAssignmentExpression(varValue);\n1143:    this.parseVariableAssignmentExpression(varValue);\n1150:ParserState.prototype.parseConditionalExpression = function (instr) {\n1151:  this.parseOrExpression(instr);\n1155:    this.parseConditionalExpression(trueBranch);\n1157:    this.parseConditionalExpression(falseBranch);\n1164:ParserState.prototype.parseOrExpression = function (instr) {\n1165:  this.parseAndExpression(instr);\n1168:    this.parseAndExpression(falseBranch);\n1174:ParserState.prototype.parseAndExpression = function (instr) {\n1246:  this.parsePostfixExpression(instr);\n1253:ParserState.prototype.parsePostfixExpression = function (instr) {\n1271:    this.parseMemberExpression(instr);\n1287:    this.parseExpression(instr);\n1290:      this.parseExpression(instr);\n1298:ParserState.prototype.parseMemberExpression = function (instr) {\n1315:      this.parseExpression(instr);\n1765:  parserState.parseExpression(instr);\n\n"
+    },
+    {
+      "turn": 12,
+      "tool": "run_command",
+      "args": {
+        "command": "sed -n 1174,1300p src/parser.mjs"
+      },
+      "result": "exit 0\nParserState.prototype.parseAndExpression = function (instr) {\n  this.parseComparison(instr);\n  while (this.accept(TOP, 'and')) {\n    var trueBranch = [];\n    this.parseComparison(trueBranch);\n    instr.push(new Instruction(IEXPR, trueBranch));\n    instr.push(binaryInstruction('and'));\n  }\n};\n\nvar COMPARISON_OPERATORS = ['==', '!=', '<', '<=', '>=', '>', 'in'];\n\nParserState.prototype.parseComparison = function (instr) {\n  this.parseAddSub(instr);\n  while (this.accept(TOP, COMPARISON_OPERATORS)) {\n    var op = this.current;\n    this.parseAddSub(instr);\n    instr.push(binaryInstruction(op.value));\n  }\n};\n\nvar ADD_SUB_OPERATORS = ['*', '/', '%'];\n\nParserState.prototype.parseAddSub = function (instr) {\n  this.parseTerm(instr);\n  while (this.accept(TOP, ADD_SUB_OPERATORS)) {\n    var op = this.current;\n    this.parseTerm(instr);\n    instr.push(binaryInstruction(op.value));\n  }\n};\n\nvar TERM_OPERATORS = ['+', '-', '||'];\n\nParserState.prototype.parseTerm = function (instr) {\n  this.parseFactor(instr);\n  while (this.accept(TOP, TERM_OPERATORS)) {\n    var op = this.current;\n    this.parseFactor(instr);\n    instr.push(binaryInstruction(op.value));\n  }\n};\n\nParserState.prototype.parseFactor = function (instr) {\n  var unaryOps = this.tokens.unaryOps;\n  function isPrefixOperator(token) {\n    return token.value in unaryOps;\n  }\n\n  this.save();\n  if (this.accept(TOP, isPrefixOperator)) {\n    if (this.current.value !== '-' && this.current.value !== '+') {\n      if (this.nextToken.type === TPAREN && this.nextToken.value === '(') {\n        this.restore();\n        this.parseExponential(instr);\n        return;\n      } else if (this.nextToken.type === TSEMICOLON || this.nextToken.type === TCOMMA || this.nextToken.type === TEOF || (this.nextToken.type === TPAREN && this.nextToken.value === ')')) {\n        this.restore();\n        this.parseAtom(instr);\n        return;\n      }\n    }\n\n    var op = this.current;\n    this.parseFactor(instr);\n    instr.push(unaryInstruction(op.value));\n  } else {\n    this.parseExponential(instr);\n  }\n};\n\nParserState.prototype.parseExponential = function (instr) {\n  this.parsePostfixExpression(instr);\n  while (this.accept(TOP, '^')) {\n    this.parseFactor(instr);\n    instr.push(binaryInstruction('^'));\n  }\n};\n\nParserState.prototype.parsePostfixExpression = function (instr) {\n  this.parseFunctionCall(instr);\n  while (this.accept(TOP, '!')) {\n    instr.push(unaryInstruction('!'));\n  }\n};\n\nParserState.prototype.parseFunctionCall = function (instr) {\n  var unaryOps = this.tokens.unaryOps;\n  function isPrefixOperator(token) {\n    return token.value in unaryOps;\n  }\n\n  if (this.accept(TOP, isPrefixOperator)) {\n    var op = this.current;\n    this.parseAtom(instr);\n    instr.push(unaryInstruction(op.value));\n  } else {\n    this.parseMemberExpression(instr);\n    while (this.accept(TPAREN, '(')) {\n      if (this.accept(TPAREN, ')')) {\n        instr.push(new Instruction(IFUNCALL, 0));\n      } else {\n        var argCount = this.parseArgumentList(instr);\n        instr.push(new Instruction(IFUNCALL, argCount));\n      }\n    }\n  }\n};\n\nParserState.prototype.parseArgumentList = function (instr) {\n  var argCount = 0;\n\n  while (!this.accept(TPAREN, ')')) {\n    this.parseExpression(instr);\n    ++argCount;\n    while (this.accept(TCOMMA)) {\n      this.parseExpression(instr);\n      ++argCount;\n    }\n  }\n\n  return argCount;\n};\n\nParserState.prototype.parseMemberExpression = function (instr) {\n  this.parseAtom(instr);\n  while (this.accept(TOP, '.') || this.accept(TBRACKET, '[')) {\n\n"
+    },
+    {
+      "turn": 13,
+      "tool": "run_command",
+      "args": {
+        "command": "cd \"$(pwd)\" && python3 - <<'EOF'\nimport re\nsrc = open('src/parser.mjs').read()\nsrc = src.replace(\"var ADD_SUB_OPERATORS = ['*', '/', '%'];\", \"var ADD_SUB_OPERATORS = ['+', '-', '||'];\")\nsrc = src.replace(\"var TERM_OPERATORS = ['+', '-', '||'];\", \"var TERM_OPERATORS = ['*', '/', '%'];\")\nopen('src/parser.mjs','w').write(src)\nEOF\nnpm test 2>&1 | tail -20"
+      },
+      "result": "exit 0\n\n> test\n> node --test 'test/*.test.mjs'\n\n✔ multiplication binds tighter than addition (1.353083ms)\n✔ division binds tighter than subtraction (0.168584ms)\n✔ parentheses override precedence (0.131708ms)\n✔ exponentiation binds tighter than multiplication (0.057708ms)\n✔ modulo binds tighter than addition (0.095375ms)\n✔ left-associative same-precedence chains (0.088875ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 46.168958\n\n"
+    },
+    {
+      "turn": 14,
+      "tool": "done",
+      "summary": "Fixed the operator precedence bug in src/parser.mjs. The recursive-descent parser chain is parseComparison → parseAddSub → parseTerm → parseFactor, meaning parseAddSub's operators bind more loosely than parseTerm's. However, the operator lists were swapped: ADD_SUB_OPERATORS contained ['*', '/', '%'] while TERM_OPERATORS contained ['+', '-', '||'], causing + and - to bind tighter than * / % (e.g., \"2 + 3 * 4\" evaluated to 20 instead of 14). Swapped the two lists so ADD_SUB_OPERATORS = ['+', '-', '||'] and TERM_OPERATORS = ['*', '/', '%']. Re-ran npm test: all 6 tests pass."
+    }
+  ]
+}
